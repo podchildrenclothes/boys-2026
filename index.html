@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEMU 男童款式推进</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#FB7701;--orange-d:#E35C00;--orange-l:#FFF3E8;
+  --ink:#1F2023;--ink2:#585B62;--ink3:#8C9099;
+  --line:#EDEFF2;--bg:#F6F7F9;--white:#fff;
+  --red:#E23D3D;--red-l:#FDECEC;--amber:#E08A00;--amber-l:#FFF6E5;--green:#1B9E62;--green-l:#EAF7F0;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,#FB7701 0%,#FF9A2E 55%,#FFB65C 100%);color:#fff;padding:38px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.13)}
+.hero:before{content:"";position:absolute;right:120px;bottom:-120px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10)}
+.kicker{font-size:12px;letter-spacing:.22em;font-weight:700;opacity:.9;margin-bottom:10px}
+.hero h1{font-size:38px;line-height:1.15;font-weight:800;letter-spacing:.5px}
+.hero .sub{margin-top:10px;font-size:14.5px;opacity:.95}
+.pills{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.38);padding:6px 14px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.pill b{font-weight:700}
+.notice{background:var(--white);border-left:5px solid var(--orange);border-radius:10px;padding:16px 18px;margin:22px 0;box-shadow:0 2px 10px rgba(20,25,40,.05)}
+.notice h3{font-size:14px;color:var(--orange-d);letter-spacing:.04em;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.notice h3 span{background:var(--orange);color:#fff;font-size:11px;padding:1px 7px;border-radius:4px;letter-spacing:.05em}
+.notice p{font-size:12.8px;color:var(--ink2);line-height:1.85;text-align:justify}
+.toolbar{background:var(--white);border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(20,25,40,.05);display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:50;margin-bottom:20px}
+.toolbar input,.toolbar select{font:inherit;font-size:13.5px;padding:9px 12px;border:1px solid #DEE1E6;border-radius:8px;outline:none;color:var(--ink);background:#fff}
+.toolbar input{flex:1;min-width:180px}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(251,119,1,.12)}
+.stat{font-size:12.5px;color:var(--ink2);display:flex;gap:14px;flex-wrap:wrap}
+.stat b{color:var(--orange-d)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(388px,1fr));gap:20px;align-items:start}
+.card{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:0 3px 14px rgba(20,25,40,.07);border:1px solid #F0F1F4;display:flex;flex-direction:column;transition:.22s}
+.card:hover{box-shadow:0 10px 26px rgba(20,25,40,.13);transform:translateY(-2px)}
+.c-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FFFAF5,#fff)}
+.c-code{font-size:16.5px;font-weight:800;color:var(--orange-d);letter-spacing:.04em}
+.c-code small{display:block;font-size:11.5px;color:var(--ink3);font-weight:500;letter-spacing:0}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.b-high{background:var(--red-l);color:var(--red)}
+.b-mid{background:var(--amber-l);color:var(--amber)}
+.b-low{background:var(--green-l);color:var(--green)}
+.gal{padding:12px 12px 0;background:#FBFBFC}
+.main-img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:10px;cursor:zoom-in;display:block;border:1px solid #F0F1F4}
+.thumbs{display:flex;gap:8px;padding:10px 2px 12px;flex-wrap:wrap}
+.thumbs img{width:58px;height:58px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;background:#fff;opacity:.72;transition:.15s}
+.thumbs img:hover{opacity:1}
+.thumbs img.on{border-color:var(--orange);opacity:1;box-shadow:0 0 0 2px rgba(251,119,1,.15)}
+.thumbs .tag{font-size:11px;color:var(--ink3);align-self:center;margin-right:2px}
+.body{padding:4px 15px 15px;display:flex;flex-direction:column;gap:9px;flex:1}
+.row{display:flex;gap:9px;font-size:13px;line-height:1.6}
+.row .k{color:var(--ink3);flex:0 0 74px;font-size:12.5px;padding-top:1px}
+.row .v{color:var(--ink);flex:1;word-break:break-word}
+.row .v.em{color:var(--orange-d);font-weight:600}
+.path-style{color:#5B3A18;font-size:12.6px;line-height:1.6}
+.contact{position:relative;display:flex;gap:22px;align-items:center;background:linear-gradient(135deg,#FFF9F3 0%,#FFF1E3 100%);border:1px solid #FFE2C7;border-radius:16px;padding:20px 24px;margin:0 0 18px;overflow:hidden;box-shadow:0 8px 24px rgba(251,119,1,.09);break-inside:avoid}
+.contact:after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(251,119,1,.18),rgba(251,119,1,0) 70%)}
+.contact .qr-tile{position:relative;z-index:1;flex:0 0 128px;width:128px;height:128px;background:#fff;border-radius:14px;padding:8px;border:1px solid #FFE7D2;box-shadow:0 6px 16px rgba(251,119,1,.16)}
+.contact .qr-tile img{width:100%;height:100%;object-fit:contain;display:block}
+.contact .ct-body{position:relative;z-index:1}
+.contact .ct-eyebrow{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#FB7701,#FF9C33);padding:3px 10px;border-radius:999px;letter-spacing:.14em;margin-bottom:11px}
+.contact .ct-t{font-size:17px;font-weight:800;color:#A2400A;letter-spacing:.05em;margin-bottom:7px;line-height:1.2}
+.contact .ct-d{font-size:12.8px;color:#6B4A31;line-height:1.8;max-width:430px}
+.risk{border-radius:10px;padding:10px 12px;font-size:12.6px;line-height:1.65;margin-top:auto}
+.risk .rt{font-weight:800;font-size:12.8px;display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.risk.r-high{background:var(--red-l);color:#8E2020;border:1px solid #F7C9C9}
+.risk.r-mid{background:var(--amber-l);color:#7A4E00;border:1px solid #FFE0AC}
+.risk.r-low{background:var(--green-l);color:#14603C;border:1px solid #C9EBD8}
+footer{margin:34px 0 40px}
+.copy{text-align:center;font-size:12px;color:var(--ink3);padding-bottom:26px}
+#lb{position:fixed;inset:0;background:rgba(15,18,25,.92);display:none;align-items:center;justify-content:center;z-index:200;flex-direction:column;gap:14px;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:80vh;object-fit:contain;border-radius:10px;background:#fff}
+#lb .lb-bar{color:#fff;font-size:13.5px;opacity:.9;display:flex;gap:16px;align-items:center}
+#lb button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+#lb button:hover{background:rgba(255,255,255,.3)}
+#lb .close{position:absolute;top:18px;right:22px}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink3);padding:60px 0;font-size:14px}
+.cap{font-size:12.5px;color:var(--ink3);margin:0 0 14px;padding-left:2px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.hero h1{font-size:27px}.row .k{flex:0 0 68px}}
+@media print{.toolbar{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">TEMU KIDS &middot; BOYS WEAR</div>
+    <h1>TEMU 男童款式推进</h1>
+    <p class="sub">2026.11.26 招品清单 &middot; 男童 / 男婴套装 &middot; 共 49 款</p>
+    <div class="pills">
+      <span class="pill">对接运营：<b>珩山而</b></span>
+      <span class="pill">招品编码：<b>WH0001 – WH0049</b></span>
+      <span class="pill">款式数量：<b>49 款</b></span>
+      <span class="pill">清单日期：<b>2026-11-26</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="notice">
+    <h3><span>免责说明</span>提报前必读</h3>
+    <p>本清单仅用于 Temu 男童款式的开发参考与选款评估，不构成销售承诺，不代表已取得任何第三方授权。清单中的图片仅作款式示意，不得直接用作商品主图或轮播图；如涉及品牌商标、球队 / 联盟标识、卡通动漫形象、艺人肖像或知名品牌设计等第三方权利，请务必替换为自主设计或取得书面授权后再行提报，由此产生的知识产权纠纷与法律责任由提报方自行承担。页内侵权风险提示由图像识别自动生成，仅作初筛参考，不构成任何法律意见或侵权认定；款式是否侵权须由商家自主核验（必要时请法务或专业机构复核），最终以人工核验结果为准。</p>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索招品编码 / 类目，如 WH0007、长裤套装">
+    <select id="fc"><option value="">全部站内类目</option></select>
+    <select id="fr">
+      <option value="">全部风险等级</option>
+      <option value="高">高风险</option>
+      <option value="中">中风险</option>
+      <option value="低">低风险</option>
+    </select>
+    <div class="stat" id="stat"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="cap">「发品类目」为按站内叶子类目映射的建议路径，实际提报请以发品后台实时类目树为准；点击任一图片可放大查看主图与轮播图。</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="wrap">
+  <div class="contact">
+    <div class="qr-tile"><img src="images3/qr.jpg" alt="微信二维码"></div>
+    <div class="ct-body">
+      <span class="ct-eyebrow">招商合作</span>
+      <div class="ct-t">招商联系方式</div>
+      <div class="ct-d">款式方向、开款节奏等合作沟通，可回复招品编码及对应 SPU。<br>扫码添加运营微信，备注招品编码优先对接。</div>
+    </div>
+  </div>
+  <section class="notice">
+    <h3><span>免责说明</span>再次提示</h3>
+    <p>本清单仅用于 Temu 男童款式的开发参考与选款评估，不构成销售承诺，不代表已取得任何第三方授权。清单中的图片仅作款式示意，不得直接用作商品主图或轮播图；如涉及品牌商标、球队 / 联盟标识、卡通动漫形象、艺人肖像或知名品牌设计等第三方权利，请务必替换为自主设计或取得书面授权后再行提报，由此产生的知识产权纠纷与法律责任由提报方自行承担。页内侵权风险提示由图像识别自动生成，仅作初筛参考，不构成任何法律意见或侵权认定；款式是否侵权须由商家自主核验（必要时请法务或专业机构复核），最终以人工核验结果为准。</p>
+  </section>
+  <p class="copy">TEMU 男童款式推进清单 &middot; 对接运营 珩山而 &middot; 数据日期 2026-11-26</p>
+</footer>
+
+<div id="lb">
+  <button class="close" id="lbClose" aria-label="关闭">&times;</button>
+  <img id="lbImg" alt="">
+  <div class="lb-bar">
+    <button id="lbPrev" aria-label="上一张">&#8249;</button>
+    <span id="lbCap"></span>
+    <button id="lbNext" aria-label="下一张">&#8250;</button>
+  </div>
+</div>
+
+<script>
+var DATA = [{"code": "WH0001", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0001_main.jpg", "cars": ["images1/WH0001_1.jpg", "images1/WH0001_2.jpg", "images1/WH0001_3.jpg"], "level": "低", "reason": "灰白抽象迷彩斑点套装，无品牌标识与IP元素", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0002", "leaf": "男童休闲套装", "path": "童装 > 男童装 > 男童套装 > 休闲套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0002_main.jpg", "cars": ["images1/WH0002_1.jpg", "images1/WH0002_2.jpg", "images1/WH0002_3.jpg"], "level": "高", "reason": "T恤使用自由女神像标志性形象及火焰构图，属可识别文化符号，易判侵权", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0003", "leaf": "男生运动上装和下装套装", "path": "童装 > 男童装 > 男童套装 > 运动套装", "note": "上衣+下装成套，走运动套装类目", "main": "images1/WH0003_main.jpg", "cars": ["images1/WH0003_1.jpg", "images1/WH0003_2.jpg", "images1/WH0003_3.jpg"], "level": "低", "reason": "通用迷彩抽象连帽套装，无品牌/IP/肖像元素", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0004", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0004_main.jpg", "cars": ["images1/WH0004_1.jpg", "images1/WH0004_2.jpg", "images1/WH0004_3.jpg"], "level": "低", "reason": "多款迷彩抽象连帽套装平铺，图案通用", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0005", "leaf": "男童休闲套装", "path": "童装 > 男童装 > 男童套装 > 休闲套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0005_main.jpg", "cars": ["images1/WH0005_1.jpg", "images1/WH0005_2.jpg", "images1/WH0005_3.jpg"], "level": "低", "reason": "多色迷彩抽象童装套装，无第三方IP", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0006", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0006_main.jpg", "cars": ["images1/WH0006_1.jpg", "images1/WH0006_2.jpg", "images1/WH0006_3.jpg"], "level": "高", "reason": "含Arkansas/Kentucky/Alabama等多所美国大学球队名称与队徽，属体育联盟注册商标；并含真人儿童模特", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0007", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0007_main.jpg", "cars": ["images1/WH0007_1.jpg", "images1/WH0007_2.jpg", "images1/WH0007_3.jpg"], "level": "高", "reason": "含肯塔基/佐治亚/田纳西/路易斯安那等大学字母与队徽，体育IP商标风险", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0008", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0008_main.jpg", "cars": ["images1/WH0008_1.jpg", "images1/WH0008_2.jpg", "images1/WH0008_3.jpg"], "level": "低", "reason": "仅自有字母SUMWON STUDIOS与通用插画，无明显IP", "pri": "P0", "type": "bsr", "why_open": "BSR开款", "status": "待回品"}, {"code": "WH0009", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0009_main.jpg", "cars": ["images1/WH0009_1.jpg", "images1/WH0009_2.jpg", "images1/WH0009_3.jpg"], "level": "低", "reason": "通用条纹与细小标签，未见知名品牌/IP元素", "pri": "P0", "type": "bsr", "why_open": "BSR开款", "status": "待回品"}, {"code": "WH0010", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0010_main.jpg", "cars": ["images1/WH0010_1.jpg", "images1/WH0010_2.jpg", "images1/WH0010_3.jpg"], "level": "低", "reason": "通用怪兽卡车/工程车印花与英文，无商标IP", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0011", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0011_main.jpg", "cars": ["images1/WH0011_1.jpg", "images1/WH0011_2.jpg", "images1/WH0011_3.jpg"], "level": "高", "reason": "使用LA字母与Los Angeles哥特字体，近似湖人/道奇队标识", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0012", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0012_main.jpg", "cars": ["images1/WH0012_1.jpg", "images1/WH0012_2.jpg", "images1/WH0012_3.jpg"], "level": "低", "reason": "通用卡通出租车图案与文字", "pri": "P3", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0013", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0013_main.jpg", "cars": ["images1/WH0013_1.jpg", "images1/WH0013_2.jpg", "images1/WH0013_3.jpg"], "level": "低", "reason": "通用字母Women Fly / BALANCE，无品牌标识", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0014", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0014_main.jpg", "cars": ["images1/WH0014_1.jpg", "images1/WH0014_2.jpg"], "level": "中", "reason": "裤侧三条白色杠仿Adidas经典三道杠标识", "pri": "P0", "type": "bsr", "why_open": "新bsr品", "status": "待回品"}, {"code": "WH0015", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images1/WH0015_main.jpg", "cars": ["images1/WH0015_1.jpg", "images1/WH0015_2.jpg", "images1/WH0015_3.jpg"], "level": "高", "reason": "毛衣马球骑手logo近似Ralph Lauren注册商标", "pri": "P0", "type": "bsr", "why_open": "新bsr品", "status": "待回品"}, {"code": "WH0016", "leaf": "男婴裤套装", "path": "童装 > 婴童装 > 男婴套装 > 长裤套装", "note": "婴童尺码段，需选「男婴」人群属性", "main": "images1/WH0016_main.jpg", "cars": ["images1/WH0016_1.jpg", "images1/WH0016_2.jpg", "images1/WH0016_3.jpg"], "level": "低", "reason": "笑脸与棋盘格为通用图案", "pri": "P0", "type": "bsr", "why_open": "新bsr品", "status": "待回品"}, {"code": "WH0017", "leaf": "男婴裤套装", "path": "童装 > 婴童装 > 男婴套装 > 长裤套装", "note": "婴童尺码段，需选「男婴」人群属性", "main": "images2/WH0017_main.jpg", "cars": ["images2/WH0017_1.jpg", "images2/WH0017_2.jpg", "images2/WH0017_3.jpg"], "level": "高", "reason": "马球骑手标识+条纹设计近似Ralph Lauren Polo", "pri": "P0", "type": "bsr", "why_open": "新bsr品", "status": "待回品"}, {"code": "WH0018", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0018_main.jpg", "cars": ["images2/WH0018_1.jpg", "images2/WH0018_2.jpg", "images2/WH0018_3.jpg"], "level": "低", "reason": "通用字母BALANCE与条纹", "pri": "P0", "type": "bsr", "why_open": "新bsr品", "status": "待回品"}, {"code": "WH0019", "leaf": "男婴运动套装", "path": "童装 > 婴童装 > 男婴套装 > 运动套装", "note": "婴童尺码段，需选「男婴」人群属性", "main": "images2/WH0019_main.jpg", "cars": ["images2/WH0019_1.jpg", "images2/WH0019_2.jpg", "images2/WH0019_3.jpg"], "level": "高", "reason": "使用Hot Wheels品牌名称与火焰字形商标", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0020", "leaf": "男童休闲套装", "path": "童装 > 男童装 > 男童套装 > 休闲套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0020_main.jpg", "cars": ["images2/WH0020_1.jpg", "images2/WH0020_2.jpg", "images2/WH0020_3.jpg"], "level": "低", "reason": "游戏手柄图案与GAME ON通用文字", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款 / 新bsr品", "status": "待回品"}, {"code": "WH0021", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0021_main.jpg", "cars": ["images2/WH0021_1.jpg", "images2/WH0021_2.jpg", "images2/WH0021_3.jpg"], "level": "低", "reason": "通用装饰字母与贴布，无品牌/IP", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0022", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0022_main.jpg", "cars": ["images2/WH0022_1.jpg", "images2/WH0022_2.jpg", "images2/WH0022_3.jpg"], "level": "低", "reason": "ENJOY YOUR LIFE通用字母与风景图案", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0023", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0023_main.jpg", "cars": ["images2/WH0023_1.jpg", "images2/WH0023_2.jpg", "images2/WH0023_3.jpg"], "level": "中", "reason": "Los Angeles哥特字母+棒球服款式，存在球队IP联想与文字商标风险", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0024", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0024_main.jpg", "cars": ["images2/WH0024_1.jpg", "images2/WH0024_2.jpg", "images2/WH0024_3.jpg"], "level": "低", "reason": "NEW YORK通用地名印花", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0025", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0025_main.jpg", "cars": ["images2/WH0025_1.jpg", "images2/WH0025_2.jpg", "images2/WH0025_3.jpg"], "level": "高", "reason": "马球骑手标识疑似Ralph Lauren注册商标", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0026", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0026_main.jpg", "cars": ["images2/WH0026_1.jpg", "images2/WH0026_2.jpg", "images2/WH0026_3.jpg"], "level": "低", "reason": "通用海滩图案与文字", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0027", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0027_main.jpg", "cars": ["images2/WH0027_1.jpg", "images2/WH0027_2.jpg", "images2/WH0027_3.jpg"], "level": "低", "reason": "未见品牌logo/IP/肖像/仿牌元素", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0028", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0028_main.jpg", "cars": ["images2/WH0028_1.jpg", "images2/WH0028_2.jpg", "images2/WH0028_3.jpg"], "level": "高", "reason": "像素方块图案与《我的世界》Minecraft高度相似", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0029", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0029_main.jpg", "cars": ["images2/WH0029_1.jpg", "images2/WH0029_2.jpg", "images2/WH0029_3.jpg"], "level": "高", "reason": "T恤人物疑似说唱歌手XXXTentacion捂脸肖像，涉及艺人肖像权且不适配童装", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款 / 新bsr品", "status": "待回品"}, {"code": "WH0030", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0030_main.jpg", "cars": ["images2/WH0030_1.jpg", "images2/WH0030_2.jpg", "images2/WH0030_3.jpg"], "level": "低", "reason": "通用字母火焰图案", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0031", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0031_main.jpg", "cars": ["images2/WH0031_1.jpg", "images2/WH0031_2.jpg", "images2/WH0031_3.jpg"], "level": "中", "reason": "黑色三角标疑似Quiksilver商标", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0032", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images2/WH0032_main.jpg", "cars": ["images2/WH0032_1.jpg", "images2/WH0032_2.jpg", "images2/WH0032_3.jpg"], "level": "低", "reason": "通用NEW YORK U.S.A.文字", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0033", "leaf": "男婴短裤套装", "path": "童装 > 婴童装 > 男婴套装 > 短裤套装", "note": "婴童尺码段，需选「男婴」人群属性", "main": "images3/WH0033_main.jpg", "cars": ["images3/WH0033_1.jpg", "images3/WH0033_2.jpg", "images3/WH0033_3.jpg"], "level": "高", "reason": "STEVE'S LAVA CHICKEN像素鸡图案，疑似仿Minecraft游戏IP", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0034", "leaf": "男童休闲套装", "path": "童装 > 男童装 > 男童套装 > 休闲套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0034_main.jpg", "cars": ["images3/WH0034_1.jpg", "images3/WH0034_2.jpg", "images3/WH0034_3.jpg"], "level": "高", "reason": "卫衣与长裤使用NASA字母logo，属注册商标", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0035", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0035_main.jpg", "cars": ["images3/WH0035_1.jpg", "images3/WH0035_2.jpg", "images3/WH0035_3.jpg"], "level": "低", "reason": "无品牌logo、IP角色与仿牌设计", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0036", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0036_main.jpg", "cars": ["images3/WH0036_1.jpg", "images3/WH0036_2.jpg", "images3/WH0036_3.jpg"], "level": "低", "reason": "未见品牌logo/球队IP/卡通角色/肖像", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0037", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0037_main.jpg", "cars": ["images3/WH0037_1.jpg", "images3/WH0037_2.jpg", "images3/WH0037_3.jpg"], "level": "低", "reason": "通用街头风涂鸦文字", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0038", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0038_main.jpg", "cars": ["images3/WH0038_1.jpg", "images3/WH0038_2.jpg", "images3/WH0038_3.jpg"], "level": "低", "reason": "篮球字母剪影通用图案", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0039", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0039_main.jpg", "cars": ["images3/WH0039_1.jpg", "images3/WH0039_2.jpg", "images3/WH0039_3.jpg"], "level": "中", "reason": "左胸马球骑手图案近似Ralph Lauren马球标", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0040", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0040_main.jpg", "cars": ["images3/WH0040_1.jpg", "images3/WH0040_2.jpg", "images3/WH0040_3.jpg"], "level": "低", "reason": "通用棕榈树度假风印花", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款 / 新bsr品", "status": "待回品"}, {"code": "WH0041", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0041_main.jpg", "cars": ["images3/WH0041_1.jpg", "images3/WH0041_2.jpg", "images3/WH0041_3.jpg"], "level": "低", "reason": "足球与字母为通用图案", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款 / 新bsr品", "status": "待回品"}, {"code": "WH0042", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0042_main.jpg", "cars": ["images3/WH0042_1.jpg", "images3/WH0042_2.jpg", "images3/WH0042_3.jpg"], "level": "低", "reason": "通用WHATEVER英文字样，非注册商标", "pri": "P3", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0043", "leaf": "男生运动上装和下装套装", "path": "童装 > 男童装 > 男童套装 > 运动套装", "note": "上衣+下装成套，走运动套装类目", "main": "images3/WH0043_main.jpg", "cars": ["images3/WH0043_1.jpg", "images3/WH0043_2.jpg", "images3/WH0043_3.jpg"], "level": "高", "reason": "LIMIT字母+赛车印花+Absolute speed签名排版，疑似仿潮牌/赛车品牌视觉", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0044", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0044_main.jpg", "cars": ["images3/WH0044_1.jpg", "images3/WH0044_2.jpg", "images3/WH0044_3.jpg"], "level": "高", "reason": "奔马图案近似Polo Ralph Lauren马标", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0045", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0045_main.jpg", "cars": ["images3/WH0045_1.jpg", "images3/WH0045_2.jpg", "images3/WH0045_3.jpg"], "level": "中", "reason": "帽子字母Gulman's Apartment in Berlin，疑为未授权商标", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0046", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0046_main.jpg", "cars": ["images3/WH0046_1.jpg", "images3/WH0046_2.jpg", "images3/WH0046_3.jpg"], "level": "低", "reason": "通用棕榈树与励志文字", "pri": "P0", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}, {"code": "WH0047", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0047_main.jpg", "cars": ["images3/WH0047_1.jpg", "images3/WH0047_2.jpg", "images3/WH0047_3.jpg"], "level": "低", "reason": "SHIMWON Racing Club自有赛车主题设计", "pri": "P0", "type": "bsr", "why_open": "稳定款当季品 / BSR开款", "status": "待回品"}, {"code": "WH0048", "leaf": "男童长裤套装", "path": "童装 > 男童装 > 男童套装 > 长裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0048_main.jpg", "cars": ["images3/WH0048_1.jpg", "images3/WH0048_2.jpg", "images3/WH0048_3.jpg"], "level": "高", "reason": "SB字母标志近似BAPE（A Bathing Ape）标识", "pri": "P1", "type": "bsr", "why_open": "新bsr品", "status": "待回品"}, {"code": "WH0049", "leaf": "男童短裤套装", "path": "童装 > 男童装 > 男童套装 > 短裤套装", "note": "套装类目，需选「两件套/套装」属性", "main": "images3/WH0049_main.jpg", "cars": ["images3/WH0049_1.jpg", "images3/WH0049_2.jpg", "images3/WH0049_3.jpg"], "level": "中", "reason": "涂鸦兔形象近似兔八哥等知名卡通角色", "pri": "P1", "type": "bsr", "why_open": "市场高优BSR开款", "status": "待回品"}];
+var CLS = { "高": "r-high", "中": "r-mid", "低": "r-low" };
+var BCLS = { "高": "b-high", "中": "b-mid", "低": "b-low" };
+var esc = function (s) {
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+};
+var lbList = [], lbIdx = 0;
+
+function buildCard(d) {
+  var thumbs = ['<span class="tag">主图</span>',
+    '<img class="on" data-src="' + esc(d.main) + '" src="' + esc(d.main) + '" alt="主图">'];
+  d.cars.forEach(function (src, i) {
+    thumbs.push('<img data-src="' + esc(src) + '" src="' + esc(src) + '" alt="轮播图' + (i + 1) + '">');
+  });
+  var riskCls = CLS[d.level] || "r-low";
+  return '<article class="card" data-code="' + esc(d.code) + '" data-cat="' + esc(d.leaf) + '" data-level="' + esc(d.level) + '">'
+    + '<div class="c-head"><div class="c-code">' + esc(d.code) + '<small>招品编码</small></div>'
+    + '<span class="badge ' + (BCLS[d.level] || "b-low") + '">侵权风险 ' + esc(d.level) + '</span></div>'
+    + '<div class="gal">'
+    + '<img class="main-img" src="' + esc(d.main) + '" alt="' + esc(d.code) + ' 主图">'
+    + '<div class="thumbs">' + thumbs.join("") + '</div></div>'
+    + '<div class="body">'
+    + '<div class="row"><span class="k">站内类目</span><span class="v">' + esc(d.leaf) + '</span></div>'
+    + '<div class="row"><span class="k">发品类目</span><span class="v">' + esc(d.path) + '</span></div>'
+    + '<div class="row"><span class="k">开款优先级</span><span class="v em">' + esc(d.pri) + '</span></div>'
+    + '<div class="row"><span class="k">开款类型</span><span class="v">' + esc(d.type) + '</span></div>'
+    + '<div class="risk ' + riskCls + '"><div class="rt">侵权风险提示 &middot; ' + esc(d.level) + '风险</div>'
+    + esc(d.reason) + '<br>建议：提报前替换为自主设计图案，勿直接沿用站外原图。</div>'
+    + '</div></article>';
+}
+
+function render() {
+  var q = document.getElementById("q").value.trim().toLowerCase();
+  var fc = document.getElementById("fc").value;
+  var fr = document.getElementById("fr").value;
+  var html = [], n = { "高": 0, "中": 0, "低": 0 }, shown = 0;
+  DATA.forEach(function (d) {
+    n[d.level] = (n[d.level] || 0) + 1;
+    if (fc && d.leaf !== fc) return;
+    if (fr && d.level !== fr) return;
+    if (q) {
+      var hay = (d.code + " " + d.leaf + " " + d.path).toLowerCase();
+      if (hay.indexOf(q) < 0) return;
+    }
+    shown++;
+    html.push(buildCard(d));
+  });
+  document.getElementById("grid").innerHTML = html.length ? html.join("")
+    : '<div class="empty">没有匹配的款式，换个关键词试试</div>';
+  document.getElementById("stat").innerHTML = '显示 <b>' + shown + '</b> / ' + DATA.length
+    + ' 款 &nbsp;·&nbsp; 高风险 <b>' + n["高"] + '</b> &nbsp;·&nbsp; 中风险 <b>' + n["中"]
+    + '</b> &nbsp;·&nbsp; 低风险 <b>' + n["低"] + '</b>';
+}
+
+function initCat() {
+  var seen = {}, cats = [];
+  DATA.forEach(function (d) { if (!seen[d.leaf]) { seen[d.leaf] = 1; cats.push(d.leaf); } });
+  var sel = document.getElementById("fc");
+  cats.forEach(function (c) {
+    var o = document.createElement("option");
+    o.value = c;
+    o.textContent = c + "（" + DATA.filter(function (x) { return x.leaf === c; }).length + "）";
+    sel.appendChild(o);
+  });
+}
+
+function openLb(card, idx) {
+  lbList = [];
+  card.querySelectorAll(".thumbs img").forEach(function (im) { lbList.push(im.getAttribute("data-src")); });
+  lbIdx = idx;
+  showLb();
+  document.getElementById("lb").classList.add("on");
+}
+function showLb() {
+  var src = lbList[lbIdx] || "";
+  document.getElementById("lbImg").src = src;
+  document.getElementById("lbCap").textContent = (lbIdx + 1) + " / " + lbList.length + (lbIdx === 0 ? "（主图）" : "（轮播图）");
+}
+function closeLb() { document.getElementById("lb").classList.remove("on"); }
+
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (t.classList && t.classList.contains("thumbs")) return;
+  if (t.tagName === "IMG" && t.parentNode.classList.contains("thumbs")) {
+    var card = t.closest(".card");
+    var all = card.querySelectorAll(".thumbs img");
+    card.querySelector(".main-img").src = t.getAttribute("data-src");
+    all.forEach(function (x) { x.classList.remove("on"); });
+    t.classList.add("on");
+    openLb(card, Array.prototype.indexOf.call(all, t));
+    return;
+  }
+  if (t.classList && t.classList.contains("main-img")) {
+    var c2 = t.closest(".card");
+    var on = c2.querySelector(".thumbs img.on");
+    var arr = c2.querySelectorAll(".thumbs img");
+    openLb(c2, on ? Array.prototype.indexOf.call(arr, on) : 0);
+  }
+});
+document.getElementById("lbClose").addEventListener("click", closeLb);
+document.getElementById("lb").addEventListener("click", function (e) {
+  if (e.target.id === "lb") closeLb();
+});
+document.getElementById("lbPrev").addEventListener("click", function () {
+  lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; showLb();
+});
+document.getElementById("lbNext").addEventListener("click", function () {
+  lbIdx = (lbIdx + 1) % lbList.length; showLb();
+});
+document.addEventListener("keydown", function (e) {
+  if (!document.getElementById("lb").classList.contains("on")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; showLb(); }
+  if (e.key === "ArrowRight") { lbIdx = (lbIdx + 1) % lbList.length; showLb(); }
+});
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("fc").addEventListener("change", render);
+document.getElementById("fr").addEventListener("change", render);
+initCat();
+render();
+</script>
+</body>
+</html>
